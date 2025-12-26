@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - <%= query %>
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: #fff;
+            font-size: 1em;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #e94560;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: #fff;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        h2 {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1em;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        h2 span {
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+            border-color: rgba(233, 69, 96, 0.3);
+        }
+
+        .result-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .meta {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+
+        .meta strong {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Search Bar -->
+        <form action="/process" method="POST" class="search-bar">
+            <input type="text" name="searchQuery" placeholder="Search or paste link..." value="<%= query %>" required
+                autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Results for: <span>
+                <%= query %>
+            </span></h2>
+
+        <% videos.forEach(video=> { %>
+            <div class="result-item">
+                <h3>
+                    <%= video.title %>
+                </h3>
+                <div class="meta">
+                    <strong>Channel:</strong>
+                    <%= video.author.name %> |
+                        <strong>Duration:</strong>
+                        <%= video.timestamp %> |
+                            <strong>Views:</strong>
+                            <%= video.views %> |
+                                <strong>Released:</strong>
+                                <%= video.ago %>
+                </div>
+                <a href="/play?id=<%= video.videoId %>" class="play-btn">▶ Play Audio</a>
+            </div>
+            <% }) %>
+    </div>
+</body>
+
+</html>
